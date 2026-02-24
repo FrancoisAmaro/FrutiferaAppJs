@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrutíferaApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-success mb-4 shadow-sm">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">FrutíferaApp</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="carouselFrutas" class="carousel slide mb-5 shadow rounded" data-bs-ride="carousel">
+            <div class="carousel-inner rounded">
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1000&q=80" class="d-block w-100" alt="Maçãs">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1550828520-4cb496926fc9?auto=format&fit=crop&w=1000&q=80" class="d-block w-100" alt="Laranjas">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="Laranjas">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselFrutas" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselFrutas" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Minhas Frutíferas</h2>
+            <button class="btn btn-primary rounded-circle shadow btn-add" data-bs-toggle="modal" data-bs-target="#modalCadastro">+</button>
+        </div>
+
+        <div class="row" id="containerCards"></div>
+    </div>
+
+    <div class="modal fade" id="modalCadastro" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Cadastrar Frutífera</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formFrutifera">
+                        <div class="mb-3">
+                            <label>Nome Popular</label>
+                            <input type="text" class="form-control" id="nomePopular" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Nome Científico</label>
+                            <input type="text" class="form-control" id="nomeCientifico" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Produção (Kg/Safra)</label>
+                            <input type="number" step="0.1" class="form-control" id="producao" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Data de Plantio</label>
+                            <input type="date" class="form-control" id="dataPlantio" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Salvar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
